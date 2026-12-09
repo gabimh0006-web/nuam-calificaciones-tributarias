@@ -1,0 +1,60 @@
+=== Backend: pytest (unitarias + integración API) ===
+................                                                         [100%]
+=============================== warnings summary ===============================
+calificaciones/tests.py::test_login_correcto_devuelve_token
+calificaciones/tests.py::test_auditor_no_puede_crear_calificaciones
+calificaciones/tests.py::test_jefe_crea_calificacion_y_queda_auditada
+calificaciones/tests.py::test_crear_calificacion_rechaza_suma_mayor_a_uno
+  /usr/local/lib/python3.13/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 25 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+calificaciones/tests.py::test_auditor_no_puede_crear_calificaciones
+calificaciones/tests.py::test_jefe_crea_calificacion_y_queda_auditada
+calificaciones/tests.py::test_crear_calificacion_rechaza_suma_mayor_a_uno
+  /usr/local/lib/python3.13/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 25 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                              Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------------
+calificaciones/__init__.py                            0      0   100%
+calificaciones/admin.py                              28      2    93%   37, 40
+calificaciones/apps.py                                3      0   100%
+calificaciones/csv_import.py                         49     40    18%   17-19, 23-33, 37-40, 44-50, 58-80
+calificaciones/management/__init__.py                 0      0   100%
+calificaciones/management/commands/__init__.py        0      0   100%
+calificaciones/management/commands/seed_demo.py      28     28     0%   8-67
+calificaciones/migrations/0001_initial.py            11      0   100%
+calificaciones/migrations/__init__.py                 0      0   100%
+calificaciones/models.py                             63      7    89%   32, 40, 44, 54, 76, 97, 116
+calificaciones/permissions.py                        19      7    63%   9, 11, 17, 22, 28-30
+calificaciones/serializers.py                        60      9    85%   35-36, 58-64
+calificaciones/services.py                           34      1    97%   56
+calificaciones/tests.py                              90      0   100%
+calificaciones/urls.py                               10      0   100%
+calificaciones/views.py                             120     46    62%   41-42, 90-91, 95-97, 104-144, 154-156, 162-170
+-------------------------------------------------------------------------------
+TOTAL                                               515    140    73%
+16 passed, 7 warnings in 2.52s
+
+=== E2E: pytest + Playwright (frontend real) ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/nuam-calificaciones-tributarias
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0, django-4.14.0, playwright-0.10.0
+collecting ... collected 8 items
+
+tests/test_e2e.py::test_pf01_login_correcto PASSED                       [ 12%]
+tests/test_e2e.py::test_pf02_login_incorrecto_muestra_error PASSED       [ 25%]
+tests/test_e2e.py::test_pf03_crear_calificacion_calcula_factores PASSED  [ 37%]
+tests/test_e2e.py::test_ps01_analista_no_ve_carga_csv PASSED             [ 50%]
+tests/test_e2e.py::test_ps02_auditor_no_ve_boton_nueva_calificacion PASSED [ 62%]
+tests/test_e2e.py::test_ps03_analista_no_accede_a_auditoria_por_url PASSED [ 75%]
+tests/test_e2e.py::test_ps04_bitacora_registra_acciones PASSED           [ 87%]
+tests/test_e2e.py::test_pu01_vista_movil_sin_scroll_horizontal_de_pagina PASSED [100%]
+
+============================== 8 passed in 7.81s ===============================

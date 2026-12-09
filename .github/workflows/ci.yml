@@ -1,0 +1,57 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: nuam_calificaciones
+          POSTGRES_USER: nuam
+          POSTGRES_PASSWORD: nuam_dev_password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nuam"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Analisis estatico de seguridad (Bandit)
+        run: |
+          pip install bandit
+          bandit -r calificaciones -x calificaciones/migrations,calificaciones/tests.py
+      - name: Migraciones y pruebas
+        env:
+          DB_HOST: localhost
+          DB_USER: nuam
+          DB_PASSWORD: nuam_dev_password
+          DB_NAME: nuam_calificaciones
+          DJANGO_SECRET_KEY: ci-only-secret-key
+          LOGIN_THROTTLE_RATE: 100/min
+        run: |
+          python manage.py migrate
+          python -m pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build

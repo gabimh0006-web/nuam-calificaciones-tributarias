@@ -1,0 +1,59 @@
+:root {
+  --rojo: #C8102E; --rojo-oscuro: #a10d25; --gris: #666; --borde: #ddd; --fondo: #f7f7f8;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--fondo); color: #222; }
+input, select, button { font-family: inherit; font-size: 14px; }
+
+.pantalla-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.tarjeta-login { background: #fff; padding: 32px; border-radius: 10px; box-shadow: 0 2px 16px rgba(0,0,0,.08); width: 360px; }
+.tarjeta-login h1 { color: var(--rojo); margin: 0 0 4px; }
+.subtitulo { color: var(--gris); margin-top: 0; font-size: 13px; }
+.tarjeta-login label { display: block; margin-top: 14px; margin-bottom: 4px; font-size: 13px; font-weight: bold; }
+.tarjeta-login input { width: 100%; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 6px; }
+.tarjeta-login button[type="submit"] { width: 100%; margin-top: 18px; padding: 10px; background: var(--rojo); color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.tarjeta-login button[type="submit"]:hover { background: var(--rojo-oscuro); }
+.ayuda { font-size: 12px; color: var(--gris); margin-top: 16px; }
+.lista-demo { list-style: none; padding: 0; margin: 6px 0 0; font-size: 12px; }
+.lista-demo li { padding: 6px 8px; cursor: pointer; border-radius: 4px; }
+.lista-demo li:hover { background: #fdeef0; }
+
+.barra-nav { display: flex; align-items: center; gap: 24px; background: var(--rojo); color: #fff; padding: 10px 20px; }
+.barra-nav .marca { font-weight: bold; font-size: 18px; }
+.barra-nav nav { display: flex; gap: 16px; flex: 1; }
+.barra-nav nav a { color: #fff; text-decoration: none; opacity: .9; }
+.barra-nav nav a:hover { opacity: 1; text-decoration: underline; }
+.usuario-actual { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.usuario-actual button { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+
+.contenedor { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.encabezado-seccion { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.acciones { display: flex; gap: 8px; }
+.acciones button, .acciones-modal button { padding: 8px 14px; border: none; border-radius: 6px; background: var(--rojo); color: #fff; cursor: pointer; }
+.acciones button.secundario, .acciones-modal button.secundario { background: #fff; color: var(--rojo); border: 1px solid var(--rojo); }
+button.peligro { background: #fff; color: #b00020; border: 1px solid #b00020; }
+
+.tabla-wrapper { overflow-x: auto; border-radius: 8px; }
+.tabla { width: 100%; min-width: 640px; border-collapse: collapse; background: #fff; }
+.tabla th { background: var(--rojo); color: #fff; text-align: left; padding: 10px 12px; font-size: 13px; }
+.tabla td { padding: 10px 12px; border-bottom: 1px solid var(--borde); font-size: 13px; }
+.tabla td.alerta { color: #b00020; font-weight: bold; }
+.col-acciones { display: flex; gap: 6px; }
+.col-acciones button { padding: 5px 10px; font-size: 12px; border-radius: 4px; }
+
+.error { color: #b00020; font-size: 13px; }
+
+.modal-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal { background: #fff; padding: 24px; border-radius: 10px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+.modal label { display: block; margin-top: 12px; margin-bottom: 4px; font-size: 13px; font-weight: bold; }
+.modal input, .modal select { width: 100%; padding: 7px 9px; border: 1px solid var(--borde); border-radius: 6px; }
+.grid-columnas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.campo-columna span { display: block; font-size: 11px; color: var(--gris); }
+.acciones-modal { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.resultado-csv { background: #f2f2f2; padding: 10px; border-radius: 6px; font-size: 13px; }
+
+@media (max-width: 600px) {
+  .barra-nav { flex-wrap: wrap; }
+  .grid-columnas { grid-template-columns: repeat(2, 1fr); }
+}
