@@ -39,6 +39,7 @@ jobs:
           DB_NAME: nuam_calificaciones
           DJANGO_SECRET_KEY: ci-only-secret-key
           LOGIN_THROTTLE_RATE: 100/min
+          SECURE_SSL_REDIRECT: "False"
         run: |
           python manage.py migrate
           python -m pytest -v
