@@ -1,5 +1,30 @@
 === Backend: pytest (unitarias + integración API) ===
-................                                                         [100%]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+django: version: 6.1.4, settings: nuam_core.settings (from ini)
+rootdir: /home/claude/nuam-calificaciones-tributarias/backend
+configfile: pytest.ini
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0, django-4.14.0, playwright-0.10.0
+collecting ... collected 16 items
+
+calificaciones/tests.py::test_login_correcto_devuelve_token PASSED       [  6%]
+calificaciones/tests.py::test_login_bloquea_tras_cinco_intentos_fallidos PASSED [ 12%]
+calificaciones/tests.py::test_auditor_no_puede_crear_calificaciones PASSED [ 18%]
+calificaciones/tests.py::test_jefe_crea_calificacion_y_queda_auditada PASSED [ 25%]
+calificaciones/tests.py::test_crear_calificacion_rechaza_suma_mayor_a_uno PASSED [ 31%]
+calificaciones/tests.py::test_caso_real_del_cliente PASSED               [ 37%]
+calificaciones/tests.py::test_monto_unico_da_factor_uno PASSED           [ 43%]
+calificaciones/tests.py::test_rechaza_suma_cero PASSED                   [ 50%]
+calificaciones/tests.py::test_rechaza_monto_negativo PASSED              [ 56%]
+calificaciones/tests.py::test_rechaza_columna_fuera_de_rango PASSED      [ 62%]
+calificaciones/tests.py::test_ajuste_de_redondeo_seis_montos_iguales PASSED [ 68%]
+calificaciones/tests.py::test_suma_siempre_exactamente_uno[montos0] PASSED [ 75%]
+calificaciones/tests.py::test_suma_siempre_exactamente_uno[montos1] PASSED [ 81%]
+calificaciones/tests.py::test_suma_siempre_exactamente_uno[montos2] PASSED [ 87%]
+calificaciones/tests.py::test_validar_factores_rechaza_suma_mayor_a_uno PASSED [ 93%]
+calificaciones/tests.py::test_validar_factores_rechaza_mas_de_ocho_decimales PASSED [100%]
+
 =============================== warnings summary ===============================
 calificaciones/tests.py::test_login_correcto_devuelve_token
 calificaciones/tests.py::test_auditor_no_puede_crear_calificaciones
@@ -26,7 +51,7 @@ calificaciones/apps.py                                3      0   100%
 calificaciones/csv_import.py                         49     40    18%   17-19, 23-33, 37-40, 44-50, 58-80
 calificaciones/management/__init__.py                 0      0   100%
 calificaciones/management/commands/__init__.py        0      0   100%
-calificaciones/management/commands/seed_demo.py      28     28     0%   8-67
+calificaciones/management/commands/seed_demo.py      28     28     0%   8-71
 calificaciones/migrations/0001_initial.py            11      0   100%
 calificaciones/migrations/__init__.py                 0      0   100%
 calificaciones/models.py                             63      7    89%   32, 40, 44, 54, 76, 97, 116
@@ -38,11 +63,11 @@ calificaciones/urls.py                               10      0   100%
 calificaciones/views.py                             120     46    62%   41-42, 90-91, 95-97, 104-144, 154-156, 162-170
 -------------------------------------------------------------------------------
 TOTAL                                               515    140    73%
-16 passed, 7 warnings in 2.52s
+======================== 16 passed, 7 warnings in 2.34s ========================
 
 === E2E: pytest + Playwright (frontend real) ===
 ============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
 cachedir: .pytest_cache
 rootdir: /home/claude/nuam-calificaciones-tributarias
 plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0, django-4.14.0, playwright-0.10.0
@@ -57,4 +82,4 @@ tests/test_e2e.py::test_ps03_analista_no_accede_a_auditoria_por_url PASSED [ 75%
 tests/test_e2e.py::test_ps04_bitacora_registra_acciones PASSED           [ 87%]
 tests/test_e2e.py::test_pu01_vista_movil_sin_scroll_horizontal_de_pagina PASSED [100%]
 
-============================== 8 passed in 7.81s ===============================
+============================== 8 passed in 7.25s ===============================
